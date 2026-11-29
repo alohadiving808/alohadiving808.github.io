@@ -174,6 +174,8 @@
   .cta{background:var(--deep);color:#fff;text-align:center}
   .cta h2{color:#fff}
   .cta p{color:#c9d8e6}
+  .closed-tag{display:inline-block;margin-bottom:10px;background:#e8453c;color:#fff;font-weight:900;font-size:15px;letter-spacing:.08em;padding:6px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .btn.off{background:#5d6b78;color:#e8eef3;pointer-events:none}
   .count{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;font-size:16px;font-weight:800}
   .count b{color:var(--accent);font-size:20px}
   .home{display:block;margin-top:18px;font-size:14px;color:#c9d8e6}
@@ -221,6 +223,7 @@
       <a class="back" href="https://alohadiving.co.kr/">← 알로하다이빙</a>
       <div class="title">
         <div class="tag">OKINAWA HUMPBACK WHALE SWIM</div>
+        <div class="closed-tag">모집 마감</div>
         <h1>혹등고래와 같은 바다에, 이틀</h1>
       </div>
     </div>
@@ -544,11 +547,10 @@
 
   <!-- CTA -->
   <section class="cta">
-    <h2>올겨울,<br>고래와 같은 바다에 들어가 볼까요? 🐋</h2>
-    <p>혼자 오셔도, 투어가 처음이셔도 괜찮아요.<br>강사 두 명이 처음부터 끝까지 함께합니다.</p>
-    <div class="count">🐋 남은 자리 <b><span id="w-left">1</span>석</b> / 정원 <span id="w-cap">12</span>명</div>
-    <p style="margin-top:14px">인스타그램 DM으로 <b style="color:#fff">선착순 신청</b> → 확인되신 분께 예약금·항공권 안내</p>
-    <a class="btn" href="https://ig.me/m/alohadiving808" target="_blank" rel="noopener">인스타 DM으로 신청하기</a>
+    <h2>2027 오키나와 혹등고래 스윔<br>모집이 마감되었습니다 🐋</h2>
+    <p>많은 관심 감사합니다.<br>다음 투어 소식은<br>인스타그램에서 가장 먼저 알려드릴게요.</p>
+    <a class="btn off" aria-disabled="true">모집 마감</a>
+    <p style="margin-top:14px"><a href="https://ig.me/m/alohadiving808" target="_blank" rel="noopener" style="color:#ffd36b;font-weight:800">다음 투어 알림 받기 (인스타 DM) →</a></p>
     <p style="margin-top:10px;font-size:14px">@alohadiving808</p>
     <a class="home" href="https://alohadiving.co.kr/">알로하다이빙 홈페이지 →</a>
   </section>
@@ -557,7 +559,7 @@
 </div>
 <script>/* 신청 현황은 캐시 없이 매번 새로 (1분 단위 주소) */document.write('<script src="../whale-status.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <script>
-  try{ if(window.WHALE_STATUS){ document.getElementById('w-left').textContent = Math.max(0, WHALE_STATUS.cap - WHALE_STATUS.applied); document.getElementById('w-cap').textContent = WHALE_STATUS.cap; } }catch(e){}
+  try{ if(window.WHALE_STATUS && !WHALE_STATUS.closed){ document.getElementById('w-left').textContent = Math.max(0, WHALE_STATUS.cap - WHALE_STATUS.applied); document.getElementById('w-cap').textContent = WHALE_STATUS.cap; } }catch(e){}
 </script>
 </body>
 </html>
